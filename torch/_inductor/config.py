@@ -2568,6 +2568,10 @@ class xpu(cutlass):
 
 
 class rocm:
+    # Use the shared ROCm FlexAttention schedule when eligible. "off" restores
+    # native selection. "auto" with max_autotune benchmarks both paths.
+    flex_attention_policy: Literal["auto", "off", "optimized"] = "optimized"
+
     # Offload arch list for device code compilation, e.g. ["gfx90a", "gfx942"].
     # If empty, the `native` arch is used
     arch: list[str] = []
